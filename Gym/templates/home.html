@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ROCK FITNESS | Discover 650 by Wolf</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin:0;
+      padding:0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+      min-height: 100vh;
+      background-image: url(fit/Gym/templates/static/imgaes/gym.jpg);
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar a,
+    .sidebar button {
+      background-color: #ddd;
+      border: none;
+      padding: 10px;
+      border-radius: 4px;
+      color: #333;
+      font-size: 16px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .sidebar a:hover,
+    .sidebar button:hover {
+      background-color: #bbb;
+    }
+
+    
+
+    .hero h1 {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .cta {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    .cta:hover {
+      background-color: #0056b3;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        margin: 60px 20px;
+      }
+
+      .hero h1 {
+        font-size: 24px;
+      }
+
+      .sidebar {
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <div class="sidebar">
+    <a href="{% url 'home' %}">HOME</a>
+    <a href="{% url 'about' %}">ABOUT</a>
+    <a href="{% url 'join' %}">JOIN</a>
+    <a href="{% url 'diet' %}">View Diet Plan</a>
+
+    <form method="POST" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button type="submit">LOGOUT</button>
+    </form>
+  </div>
+
+  
+  <div class="hero">
+    <h1>Welcome to ROCK FITNESS</h1>
+    <p>Discover fitness redefined at 360 by Wolf. Train hard. Stay strong. Compete with pride.</p>
+    <marquee behavior="" direction=""><a href="{% url 'register' %}" class="cta">Register New Participant</a></marquee>
+  </div>
+
+</body>
+</html>

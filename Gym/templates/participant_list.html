@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="UTF-8">
+  <title>Registered Participants</title>
+</head>
+<body>
+  <h2>Registered Participants</h2>
+
+  <ul>
+    {% for participant in participants %}
+      <li>
+        Name: {{ participant.name }}<br>
+        Age: {{ participant.age }}<br>
+        Email: {{ participant.email }}<br>
+        Category: {{ participant.category }}<br>
+        Registered on: {{ participant.date_registered }}<br>
+        <a href="{% url 'delete' participant.id %}">Delete</a>
+        <a href="{% url 'update' participant.id %}">update</a>
+      </li>
+    {% empty %}
+      <li>No participants found.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

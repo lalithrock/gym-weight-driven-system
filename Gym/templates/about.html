@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Us – FitZone Gym</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            color: white;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div><strong>ROCK FITNESS CENTER</strong></div>
+        <div>
+            <a href="{% url 'home' %}">Home</a>
+            
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h1>About Us</h1>
+            <p>
+                Welcome to <strong>ROCK FITNESS</strong>, where fitness meets community. We believe in empowering individuals to achieve their physical and mental best through expert guidance, state-of-the-art equipment, and a supportive environment.
+            </p>
+            <p>
+                Our certified trainers specialize in strength training, cardio, yoga, and competition prep. Whether you're a beginner or a seasoned athlete, FitZone offers personalized programs tailored to your goals.
+            </p>
+            <p>
+                We host regular competitions to inspire growth and celebrate progress. Our facility includes a spacious workout zone, recovery lounge, and nutrition bar — all designed to elevate your experience.
+            </p>
+            <p>
+                Join us and become part of a movement that values discipline, transformation, and camaraderie.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

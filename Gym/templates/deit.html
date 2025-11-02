@@ -1,0 +1,57 @@
+<!-- diet.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Diet Plan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url("{% static 'images/gym.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            color: #333;
+            padding: 40px;
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            max-width: 700px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .plan {
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Your Personalized Diet Plan</h2>
+        <div class="plan">
+            {% if category == 'underweight' %}
+                <p><strong>Category:</strong> Underweight</p>
+                <p><strong>Diet:</strong> 3 boiled eggs, toast with peanut butter, banana milk, channa masala, paneer & vegetables.</p>
+            {% elif category == 'normalweight' %}
+                <p><strong>Category:</strong> Normal Weight</p>
+                <p><strong>Diet:</strong> Oats with fruit, boiled eggs, herbal tea, rice, avocados, baked fish, dal & chapati.</p>
+            {% elif category == 'healthyweight' %}
+                <p><strong>Category:</strong> Healthy Weight</p>
+                <p><strong>Diet:</strong> Brown rice, dal, paneer curry, roasted veggies, mixed nuts, protein shake. Avoid oily/sugary foods.</p>
+            {% elif category == 'overweight' %}
+                <p><strong>Category:</strong> Overweight</p>
+                <p><strong>Diet:</strong> Avoid refined carbs, sugary drinks, fried snacks. Include cardio or yoga.</p>
+            {% else %}
+                <p>Invalid weight category. Please check your input.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
